@@ -745,5 +745,115 @@ window.zkRenderAppIcon = function(name, existingIconHtml){
   return `<img id="${id}" class="zk-app-logo" src="${initialUrl}" alt="${raw}" loading="lazy" onerror="this.outerHTML='<span class=\'zk-app-mono\'>${letter}</span>';">`;
 };
 // ZK404_BRAND_LOGO_V1_END</script>
+
+<script>
+/* ZK404_RESET_PASS_V1 */
+window.zkSendPasswordReset = async function(emailInputEl, btnEl, statusEl){
+  const fbAuth = (typeof auth !== 'undefined' && auth) ? auth : (window.firebase && firebase.auth ? firebase.auth() : null);
+  const email = (emailInputEl && emailInputEl.value ? emailInputEl.value : '').trim();
+  if (!fbAuth) {
+    if (statusEl) statusEl.textContent = '> AUTH NOT READY';
+    return;
+  }
+  if (!email) {
+    if (statusEl) statusEl.textContent = '> ENTER EMAIL FIRST';
+    return;
+  }
+  if (btnEl && btnEl.dataset.lockUntil && Date.now() < Number(btnEl.dataset.lockUntil)) {
+    const left = Math.ceil((Number(btnEl.dataset.lockUntil) - Date.now()) / 1000);
+    if (statusEl) statusEl.textContent = `> WAIT ${left}s BEFORE RETRY`;
+    return;
+  }
+  try {
+    if (btnEl) btnEl.disabled = true;
+    if (statusEl) statusEl.textContent = '> SENDING RESET LINK...';
+    await fbAuth.sendPasswordResetEmail(email);
+    btnEl && (btnEl.dataset.lockUntil = String(Date.now() + 60000));
+    if (statusEl) statusEl.textContent = `> RESET MAIL SENT TO ${email} (CHECK INBOX/SPAM)`;
+  } catch (err) {
+    const code = (err && err.code) || 'unknown';
+    if (statusEl) statusEl.textContent = `> RESET FAILED [${code}]`;
+  } finally {
+    setTimeout(() => { if (btnEl) btnEl.disabled = false; }, 1200);
+  }
+};
+</script>
+
+
+<script>
+/* ZK404_RESET_BIND_V2 */
+(function(){
+  function findResetEmailInput(btn){
+    const form = btn && btn.closest('form');
+    const selectors = [
+      '#resetEmail', '#forgotEmail', '#authEmail', '#email',
+      'input[type="email"]', 'input[name*="email" i]', 'input[placeholder*="email" i]'
+    ];
+    if (form) {
+      for (const sel of selectors) {
+        const el = form.querySelector(sel);
+        if (el) return el;
+      }
+    }
+    for (const sel of selectors) {
+      const el = document.querySelector(sel);
+      if (el) return el;
+    }
+    return null;
+  }
+
+  function findStatusEl(btn){
+    const form = btn && btn.closest('form');
+    const sels = ['#resetStatus', '.reset-status', '#authErr', '.auth-err', '#verifyStatus', '.verify-status'];
+    if (form) {
+      for (const sel of sels) {
+        const el = form.querySelector(sel);
+        if (el) return el;
+      }
+    }
+    for (const sel of sels) {
+      const el = document.querySelector(sel);
+      if (el) return el;
+    }
+    return null;
+  }
+
+  document.addEventListener('click', (e) => {
+    const target = e.target.closest('button, a, [role="button"], [data-reset-password], #resetPassBtn, .reset-pass-btn');
+    if (!target) return;
+    const txt = (target.textContent || '').toLowerCase();
+    const isReset =
+      target.hasAttribute('data-reset-password') ||
+      target.id === 'resetPassBtn' ||
+      target.classList.contains('reset-pass-btn') ||
+      txt.includes('forget') ||
+      txt.includes('forgot') ||
+      txt.includes('reset password');
+    if (!isReset) return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    const statusEl = findStatusEl(target);
+    let emailEl = findResetEmailInput(target);
+
+    if (!emailEl || !emailEl.value.trim()) {
+      const entered = window.prompt('Enter your account email for password reset:');
+      if (!entered) {
+        if (statusEl) statusEl.textContent = '> RESET CANCELLED (NO EMAIL)';
+        return;
+      }
+      emailEl = { value: entered.trim() };
+    }
+
+    if (typeof window.zkSendPasswordReset === 'function') {
+      window.zkSendPasswordReset(emailEl, target, statusEl);
+    } else if (statusEl) {
+      statusEl.textContent = '> RESET HELPER MISSING';
+    }
+  }, true);
+})();
+</script>
+
 </body>
 </html>
