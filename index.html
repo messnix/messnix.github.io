@@ -458,7 +458,7 @@ function badClear(em){const o=badGet();delete o[em];badSet(o)}
 function lkTick(){clearTimeout(lkT);const E=$('err'),em=email(),L=MODE==='login'?lockLeft(em):0;if(L<=0){if(E.dataset.lk){E.textContent='';delete E.dataset.lk}$('go').disabled=false;return}$('go').disabled=true;E.dataset.lk=1;E.textContent='Locked: 5 wrong passwords. Try again in '+Math.floor(L/60)+':'+String(L%60).padStart(2,'0');lkT=setTimeout(lkTick,500)}
 function rsTick(){const B=$('rsv'),L=Math.ceil((RS-Date.now())/1000);clearTimeout(rsT);if(L>0){B.disabled=true;B.textContent='> resend in '+Math.floor(L/60)+':'+String(L%60).padStart(2,'0');rsT=setTimeout(rsTick,500)}else{B.disabled=false;B.textContent='> resend_verification_mail'}}
 const sha=async t=>b64(await crypto.subtle.digest('SHA-256',enc.encode(t)));
-async function isVerified(user){if(user.emailVerified)return true;return false;try{return (await db.collection('verified').doc(user.uid).get()).exists}catch(e){return false}}
+async function isVerified(user){try{await user.reload()}catch(_){}return !!(user&&user.emailVerified)}
 async function sendVer(u){try{await u.sendEmailVerification({url:location.origin+'/'})}catch(e){await u.sendEmailVerification()}}
 async function encItem(it){const iv=crypto.getRandomValues(new Uint8Array(12));const d=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(it)));return{iv:b64(iv),d:b64(d)}}
 async function putMany(list){const n=list.length,base=Date.now();for(let a=0;a<n;a+=400){const b=db.batch();for(let i=a;i<Math.min(n,a+400);i++){const {id,ts,...it}=list[i];b.set(col().doc(),{...await encItem(it),ts:base+n-i})}await b.commit()}}
@@ -534,8 +534,8 @@ $('go').onclick=async()=>{
   try{localStorage.setItem('zk404_last',CU)}catch(e){}
   await grant();show(true);
  }catch(e){
-  key=null;CU=UID=VR='';try{unsub&&unsub()}catch(_){}unsub=null;try{await auth.signOut()}catch(_){}
-  tw('> ACCESS DENIED');E.textContent=fe(e);
+  key=null;CU=UID=VR='';try{unsub&&unsub()}catch(_){}unsub=null;try{auth&&auth.signOut&&await auth.signOut()}catch(_){}
+  tw('> ACCESS DENIED');const cd=(e&&e.customData)?JSON.stringify(e.customData):'';console.error('ZK404_AUTH_ERR',e,cd);E.textContent=fe(e)+(cd?' '+cd:'');
   if(MODE==='login'&&/invalid-credential|wrong-password|user-not-found|invalid-login/.test((e&&e.code)||'')){const r=badHit(em);if(r.until>Date.now())lkTick();else{const k=5-r.n;E.textContent='Wrong Gmail or password. '+k+' attempt'+(k===1?'':'s')+' left before 15 min lock.'}}
  }finally{B.disabled=MODE==='login'&&lockLeft(em)>0}
 };
