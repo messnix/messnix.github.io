@@ -1031,9 +1031,7 @@ window.zkSendPasswordReset = async function(emailInputEl, btnEl, statusEl){
     setTimeout(() => input.focus(), 50);
   }
 
-  ['pointerdown', 'click'].forEach((evt) => {
-    document.addEventListener(evt, openForgotModal, true);
-  });
+  // disabled pointerdown+click modal bind
 })();
 </script>
 
@@ -1120,11 +1118,98 @@ window.zkSendPasswordReset = async function(emailInputEl, btnEl, statusEl){
     toggleInlineReset(target);
   }
 
-  ['pointerdown', 'click'].forEach(evt => document.addEventListener(evt, onForgotClick, true));
+  // disabled pointerdown+click double-bind
   window.addEventListener('load', () => {
     const f = findForgotEl();
     if (f) f.style.cursor = 'pointer';
   });
+})();
+</script>
+
+
+<script>
+/* ZK404_INLINE_RESET_FIX_V4 */
+(function(){
+  let lastForgotOpen = 0;
+
+  function isForgotNode(el){
+    if (!el || el.closest('.zk-inline-reset-wrap') || el.closest('#zkForgotBackdrop')) return false;
+    const t = (el.textContent || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    return t === '> forgot_password?' || t === 'forgot_password?' || t.includes('forgot_password') || t.includes('forgot password') || t.includes('forget password');
+  }
+
+  function showInlineButton(forgotEl){
+    let wrap = forgotEl.nextElementSibling;
+    if (!wrap || !wrap.classList || !wrap.classList.contains('zk-inline-reset-wrap')) {
+      wrap = document.createElement('div');
+      wrap.className = 'zk-inline-reset-wrap';
+      wrap.innerHTML = `
+        <button type="button" class="zk-inline-reset-btn" data-armed="0">&gt;_ SEND RESET LINK VIA MAIL</button>
+        <div class="zk-inline-reset-status"></div>
+      `;
+      forgotEl.insertAdjacentElement('afterend', wrap);
+
+      const btn = wrap.querySelector('.zk-inline-reset-btn');
+      const statusEl = wrap.querySelector('.zk-inline-reset-status');
+
+      btn.addEventListener('click', async (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (typeof ev.stopImmediatePropagation === 'function') ev.stopImmediatePropagation();
+
+        // Guard against accidental ghost-click right after opening
+        if (Date.now() - lastForgotOpen < 450 || btn.dataset.armed !== '1') {
+          btn.dataset.armed = '1';
+          return;
+        }
+
+        const emailInput = document.querySelector('input[type="email"], #authEmail, #email');
+        const email = (emailInput && emailInput.value ? emailInput.value : '').trim();
+        const fbAuth = (typeof auth !== 'undefined' && auth) ? auth : (window.firebase && firebase.auth ? firebase.auth() : null);
+
+        if (!fbAuth) { statusEl.textContent = '> AUTH NOT READY'; return; }
+        if (!email) { statusEl.textContent = '> ENTER GMAIL ABOVE FIRST'; return; }
+        if (btn.dataset.lockUntil && Date.now() < Number(btn.dataset.lockUntil)) {
+          const left = Math.ceil((Number(btn.dataset.lockUntil) - Date.now()) / 1000);
+          statusEl.textContent = `> WAIT ${left}s BEFORE RESEND`;
+          return;
+        }
+
+        try {
+          btn.disabled = true;
+          statusEl.textContent = '> SENDING RESET LINK...';
+          await fbAuth.sendPasswordResetEmail(email);
+          btn.dataset.lockUntil = String(Date.now() + 60000);
+          statusEl.textContent = `> RESET LINK SENT TO ${email}`;
+        } catch (err) {
+          statusEl.textContent = `> FAILED [${(err && err.code) || 'unknown'}]`;
+        } finally {
+          setTimeout(() => { btn.disabled = false; }, 1200);
+        }
+      }, true);
+    }
+
+    const btn = wrap.querySelector('.zk-inline-reset-btn');
+    const statusEl = wrap.querySelector('.zk-inline-reset-status');
+    btn.dataset.armed = '0';
+    lastForgotOpen = Date.now();
+    wrap.style.display = 'flex';
+
+    const emailInput = document.querySelector('input[type="email"], #authEmail, #email');
+    const email = (emailInput && emailInput.value ? emailInput.value : '').trim();
+    statusEl.textContent = email ? `> TARGET: ${email}` : '> TYPE GMAIL ABOVE & TAP SEND';
+
+    setTimeout(() => { btn.dataset.armed = '1'; }, 500);
+  }
+
+  document.addEventListener('click', (e) => {
+    const target = e.target && e.target.closest('button, a, div, span, [role="button"]');
+    if (!isForgotNode(target)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+    showInlineButton(target);
+  }, true);
 })();
 </script>
 
