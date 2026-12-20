@@ -363,46 +363,12 @@ h1::before, h1::after { content: none !important; display: none !important; }
 }
 
 
-/* ZK404_BRAND_LOGO_V1 */
-.zk-app-logo{width:28px;height:28px;border-radius:7px;object-fit:contain;background:#0b1116;border:1px solid rgba(0,255,163,.32);box-shadow:0 0 10px rgba(0,255,163,.14);padding:3px;filter:contrast(1.12) saturate(1.08);flex:0 0 28px}
-.zk-app-mono{width:28px;height:28px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;background:#091311;border:1px solid rgba(0,255,163,.4);color:#00ffa3;font-family:monospace;font-weight:700;font-size:12px;flex:0 0 28px}
 
 
-/* ZK404_HACK_ICON_V2 */
-.zk-app-logo{width:28px;height:28px;border-radius:7px;object-fit:cover;background:#070d12;border:1px solid rgba(0,255,163,.45);box-shadow:0 0 10px rgba(0,255,163,.22),inset 0 0 6px rgba(0,255,163,.12);padding:2px;filter:contrast(1.18) saturate(1.15);flex:0 0 28px}
-.zk-app-mono{width:28px;height:28px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;background:#070d12;border:1px solid rgba(0,255,163,.45);color:#00ffa3;font-family:monospace;font-weight:700;font-size:12px;text-shadow:0 0 8px rgba(0,255,163,.55);flex:0 0 28px}
-
-
-/* ZK404_FORGOT_MODAL_V1 */
-.zk-fp-backdrop{position:fixed;inset:0;background:rgba(2,6,10,.78);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:99999;padding:16px}
-.zk-fp-backdrop.open{display:flex}
-.zk-fp-box{width:100%;max-width:360px;background:#070d12;border:1px solid rgba(0,255,163,.45);border-radius:10px;padding:16px;box-shadow:0 0 24px rgba(0,255,163,.2);font-family:monospace;color:#d8fff0}
-.zk-fp-title{font-size:12px;color:#00ffa3;letter-spacing:.6px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.zk-fp-close{background:none;border:none;color:#8efad0;font-size:16px;cursor:pointer;padding:0 4px}
-.zk-fp-input{width:100%;box-sizing:border-box;background:#04080c;border:1px solid rgba(0,255,163,.35);border-radius:6px;padding:9px 10px;color:#eafff7;font-family:monospace;font-size:12px;outline:none;margin-bottom:10px}
-.zk-fp-input:focus{border-color:#00ffa3;box-shadow:0 0 10px rgba(0,255,163,.22)}
-.zk-fp-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.zk-fp-send{background:rgba(0,255,163,.12);color:#00ffa3;border:1px solid rgba(0,255,163,.55);border-radius:6px;padding:8px 12px;font-family:monospace;font-size:11px;cursor:pointer;box-shadow:0 0 12px rgba(0,255,163,.18)}
-.zk-fp-send:hover{background:rgba(0,255,163,.22)}
-.zk-fp-status{font-size:11px;color:#8efad0;margin-top:10px;min-height:16px;word-break:break-word}
-
-
-/* ZK404_FORGOT_MODAL_FORCE_V2 */
-#zkForgotBackdrop.zk-fp-backdrop{position:fixed;inset:0;background:rgba(2,6,10,.82);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;z-index:2147483647;padding:16px}
-#zkForgotBackdrop.zk-fp-backdrop.open{display:flex}
-#zkForgotBackdrop .zk-fp-box{width:100%;max-width:360px;background:#070d12;border:1px solid rgba(0,255,163,.55);border-radius:10px;padding:16px;box-shadow:0 0 28px rgba(0,255,163,.25);font-family:monospace;color:#d8fff0}
-#zkForgotBackdrop .zk-fp-title{font-size:12px;color:#00ffa3;letter-spacing:.6px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-#zkForgotBackdrop .zk-fp-close{background:none;border:none;color:#8efad0;font-size:18px;cursor:pointer;padding:0 4px}
-#zkForgotBackdrop .zk-fp-input{width:100%;box-sizing:border-box;background:#04080c;border:1px solid rgba(0,255,163,.4);border-radius:6px;padding:9px 10px;color:#eafff7;font-family:monospace;font-size:12px;outline:none;margin-bottom:10px}
-#zkForgotBackdrop .zk-fp-send{width:100%;background:rgba(0,255,163,.14);color:#00ffa3;border:1px solid rgba(0,255,163,.6);border-radius:6px;padding:9px 12px;font-family:monospace;font-size:11px;cursor:pointer;box-shadow:0 0 14px rgba(0,255,163,.2)}
-#zkForgotBackdrop .zk-fp-status{font-size:11px;color:#8efad0;margin-top:10px;min-height:16px;word-break:break-word}
-
-
-/* ZK404_INLINE_RESET_V3 */
-.zk-inline-reset-wrap{margin-top:8px;display:flex;flex-direction:column;align-items:center;gap:6px}
-.zk-inline-reset-btn{background:rgba(0,255,163,.09);color:#00ffa3;border:1px solid rgba(0,255,163,.5);border-radius:6px;padding:7px 12px;font-family:monospace;font-size:11px;letter-spacing:.5px;cursor:pointer;box-shadow:0 0 12px rgba(0,255,163,.18)}
-.zk-inline-reset-btn:hover{background:rgba(0,255,163,.18)}
-.zk-inline-reset-status{font-family:monospace;font-size:11px;color:#8efad0;text-align:center;word-break:break-word}
+/* ZK404_CLEAN_FGT_V1 */
+#zkFgtBox{display:none;margin-top:8px;text-align:center}
+#zkFgtSend{background:rgba(0,255,163,.12);color:#00ffa3;border:1px solid rgba(0,255,163,.55);border-radius:6px;padding:7px 12px;font-family:monospace;font-size:11px;cursor:pointer}
+#zkFgtSend:disabled{opacity:.6;cursor:not-allowed}
 
 </style>
 </head>
@@ -665,40 +631,6 @@ window.zkRenderAppIcon = function(name, existingIconHtml){
 };
 </script>
 
-<script>
-/* ZK404_RESEND_VERIFY_V1 */
-window.zkResendVerification = async function(btnEl, statusEl){
-  const fbAuth = (typeof auth !== 'undefined' && auth) ? auth : (window.firebase && firebase.auth ? firebase.auth() : null);
-  const user = fbAuth && fbAuth.currentUser;
-  if (!user) {
-    if (statusEl) statusEl.textContent = '> LOGIN FIRST TO RESEND VERIFICATION';
-    return;
-  }
-  if (btnEl && btnEl.dataset.lockUntil && Date.now() < Number(btnEl.dataset.lockUntil)) {
-    const left = Math.ceil((Number(btnEl.dataset.lockUntil) - Date.now()) / 1000);
-    if (statusEl) statusEl.textContent = `> WAIT ${left}s BEFORE RESEND`;
-    return;
-  }
-  try {
-    if (btnEl) btnEl.disabled = true;
-    await user.sendEmailVerification();
-    const lockUntil = Date.now() + 60000;
-    if (btnEl) btnEl.dataset.lockUntil = String(lockUntil);
-    if (statusEl) statusEl.textContent = '> NEW VERIFICATION MAIL SENT (CHECK INBOX/SPAM)';
-  } catch (err) {
-    const code = (err && err.code) || 'ERROR';
-    if (statusEl) statusEl.textContent = `> RESEND FAILED: ${code}`;
-  } finally {
-    setTimeout(() => { if (btnEl) btnEl.disabled = false; }, 1500);
-  }
-};
-document.addEventListener('click', (e) => {
-  const target = e.target.closest('[data-resend-verify], #resendVerifyBtn, .resend-verify-btn');
-  if (!target) return;
-  const statusEl = document.querySelector('#verifyStatus, .verify-status, #authErr, .auth-err');
-  window.zkResendVerification(target, statusEl);
-});
-</script>
 
 <script>// ZK404_BRAND_LOGO_V1
 const ZK_ICON_CACHE = new Map();
@@ -778,438 +710,65 @@ window.zkRenderAppIcon = function(name, existingIconHtml){
 };
 // ZK404_BRAND_LOGO_V1_END</script>
 
-<script>
-/* ZK404_RESET_PASS_V1 */
-window.zkSendPasswordReset = async function(emailInputEl, btnEl, statusEl){
-  const fbAuth = (typeof auth !== 'undefined' && auth) ? auth : (window.firebase && firebase.auth ? firebase.auth() : null);
-  const email = (emailInputEl && emailInputEl.value ? emailInputEl.value : '').trim();
-  if (!fbAuth) {
-    if (statusEl) statusEl.textContent = '> AUTH NOT READY';
-    return;
-  }
-  if (!email) {
-    if (statusEl) statusEl.textContent = '> ENTER EMAIL FIRST';
-    return;
-  }
-  if (btnEl && btnEl.dataset.lockUntil && Date.now() < Number(btnEl.dataset.lockUntil)) {
-    const left = Math.ceil((Number(btnEl.dataset.lockUntil) - Date.now()) / 1000);
-    if (statusEl) statusEl.textContent = `> WAIT ${left}s BEFORE RETRY`;
-    return;
-  }
-  try {
-    if (btnEl) btnEl.disabled = true;
-    if (statusEl) statusEl.textContent = '> SENDING RESET LINK...';
-    await fbAuth.sendPasswordResetEmail(email);
-    btnEl && (btnEl.dataset.lockUntil = String(Date.now() + 60000));
-    if (statusEl) statusEl.textContent = `> RESET MAIL SENT TO ${email} (CHECK INBOX/SPAM)`;
-  } catch (err) {
-    const code = (err && err.code) || 'unknown';
-    if (statusEl) statusEl.textContent = `> RESET FAILED [${code}]`;
-  } finally {
-    setTimeout(() => { if (btnEl) btnEl.disabled = false; }, 1200);
-  }
-};
-</script>
+
+
+
+
+
+
+
+
+
+
 
 
 <script>
-/* ZK404_RESET_BIND_V2 */
+/* ZK404_CLEAN_FGT_V1 */
 (function(){
-  function findResetEmailInput(btn){
-    const form = btn && btn.closest('form');
-    const selectors = [
-      '#resetEmail', '#forgotEmail', '#authEmail', '#email',
-      'input[type="email"]', 'input[name*="email" i]', 'input[placeholder*="email" i]'
-    ];
-    if (form) {
-      for (const sel of selectors) {
-        const el = form.querySelector(sel);
-        if (el) return el;
-      }
-    }
-    for (const sel of selectors) {
-      const el = document.querySelector(sel);
-      if (el) return el;
-    }
-    return null;
-  }
+  const fgt = document.getElementById('fgt');
+  const err = document.getElementById('err');
+  if (!fgt) return;
 
-  function findStatusEl(btn){
-    const form = btn && btn.closest('form');
-    const sels = ['#resetStatus', '.reset-status', '#authErr', '.auth-err', '#verifyStatus', '.verify-status'];
-    if (form) {
-      for (const sel of sels) {
-        const el = form.querySelector(sel);
-        if (el) return el;
-      }
-    }
-    for (const sel of sels) {
-      const el = document.querySelector(sel);
-      if (el) return el;
-    }
-    return null;
-  }
+  const box = document.createElement('div');
+  box.id = 'zkFgtBox';
+  box.innerHTML = '<button type="button" id="zkFgtSend">&gt;_ SEND RESET LINK VIA MAIL</button>';
+  fgt.insertAdjacentElement('afterend', box);
 
-  document.addEventListener('click', (e) => {
-    const target = e.target.closest('button, a, [role="button"], [data-reset-password], #resetPassBtn, .reset-pass-btn');
-    if (!target) return;
-    const txt = (target.textContent || '').toLowerCase();
-    const isReset =
-      target.hasAttribute('data-reset-password') ||
-      target.id === 'resetPassBtn' ||
-      target.classList.contains('reset-pass-btn') ||
-      txt.includes('forget') ||
-      txt.includes('forgot') ||
-      txt.includes('reset password');
-    if (!isReset) return;
+  const sendBtn = document.getElementById('zkFgtSend');
+  let lockUntil = 0;
 
+  fgt.addEventListener('click', (e) => {
     e.preventDefault();
     e.stopImmediatePropagation();
-
-    const statusEl = findStatusEl(target);
-    let emailEl = findResetEmailInput(target);
-
-    if (!emailEl || !emailEl.value.trim()) {
-      const entered = window.prompt('Enter your account email for password reset:');
-      if (!entered) {
-        if (statusEl) statusEl.textContent = '> RESET CANCELLED (NO EMAIL)';
-        return;
-      }
-      emailEl = { value: entered.trim() };
-    }
-
-    if (typeof window.zkSendPasswordReset === 'function') {
-      window.zkSendPasswordReset(emailEl, target, statusEl);
-    } else if (statusEl) {
-      statusEl.textContent = '> RESET HELPER MISSING';
-    }
+    const open = box.style.display === 'block';
+    box.style.display = open ? 'none' : 'block';
+    if (!open && err) err.textContent = '> tap SEND RESET LINK VIA MAIL';
   }, true);
-})();
-</script>
 
-
-<script>
-/* ZK404_FORGOT_MODAL_JS_V1 */
-(function(){
-  function ensureModal(){
-    let backdrop = document.getElementById('zkForgotBackdrop');
-    if (backdrop) return backdrop;
-    backdrop = document.createElement('div');
-    backdrop.id = 'zkForgotBackdrop';
-    backdrop.className = 'zk-fp-backdrop';
-    backdrop.innerHTML = `
-      <div class="zk-fp-box" role="dialog" aria-modal="true">
-        <div class="zk-fp-title">
-          <span>[ RECOVERY // ZEROKEY404 ]</span>
-          <button type="button" class="zk-fp-close" id="zkFpClose">&times;</button>
-        </div>
-        <input type="email" id="zkFpEmail" class="zk-fp-input" placeholder="enter gmail address..." autocomplete="email" />
-        <div class="zk-fp-actions">
-          <button type="button" id="zkFpSendBtn" class="zk-fp-send">&gt;_ SEND RESET LINK VIA MAIL</button>
-        </div>
-        <div id="zkFpStatus" class="zk-fp-status"></div>
-      </div>
-    `;
-    document.body.appendChild(backdrop);
-
-    const closeBtn = backdrop.querySelector('#zkFpClose');
-    const sendBtn = backdrop.querySelector('#zkFpSendBtn');
-    const emailEl = backdrop.querySelector('#zkFpEmail');
-    const statusEl = backdrop.querySelector('#zkFpStatus');
-
-    const close = () => backdrop.classList.remove('open');
-    closeBtn.addEventListener('click', close);
-    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); });
-
-    sendBtn.addEventListener('click', () => {
-      if (typeof window.zkSendPasswordReset === 'function') {
-        window.zkSendPasswordReset(emailEl, sendBtn, statusEl);
-      } else {
-        statusEl.textContent = '> RESET HELPER MISSING';
-      }
-    });
-    return backdrop;
-  }
-
-  function openModal(prefill){
-    const backdrop = ensureModal();
-    const emailEl = backdrop.querySelector('#zkFpEmail');
-    const statusEl = backdrop.querySelector('#zkFpStatus');
-    const loginEmail = document.querySelector('#authEmail, #email, input[type="email"]');
-    emailEl.value = (prefill || (loginEmail && loginEmail.value) || '').trim();
-    statusEl.textContent = '';
-    backdrop.classList.add('open');
-    setTimeout(() => emailEl.focus(), 40);
-  }
-
-  document.addEventListener('click', (e) => {
-    const target = e.target.closest('button, a, [role="button"], [data-reset-password], #resetPassBtn, .reset-pass-btn');
-    if (!target || target.closest('#zkForgotBackdrop')) return;
-    const txt = (target.textContent || '').toLowerCase();
-    const isForgot =
-      target.hasAttribute('data-reset-password') ||
-      target.id === 'resetPassBtn' ||
-      target.classList.contains('reset-pass-btn') ||
-      txt.includes('forget') ||
-      txt.includes('forgot') ||
-      txt.includes('reset password');
-    if (!isForgot) return;
-
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    openModal('');
-  }, true);
-})();
-</script>
-
-
-<script>
-/* ZK404_FORGOT_MODAL_FORCE_V2 */
-(function(){
-  function getBackdrop(){
-    let b = document.getElementById('zkForgotBackdrop');
-    if (b) return b;
-    b = document.createElement('div');
-    b.id = 'zkForgotBackdrop';
-    b.className = 'zk-fp-backdrop';
-    b.innerHTML = `
-      <div class="zk-fp-box" role="dialog" aria-modal="true">
-        <div class="zk-fp-title">
-          <span>[ RECOVERY // ZEROKEY404 ]</span>
-          <button type="button" class="zk-fp-close" id="zkFpClose">&times;</button>
-        </div>
-        <input type="email" id="zkFpEmail" class="zk-fp-input" placeholder="enter gmail address..." autocomplete="email" />
-        <button type="button" id="zkFpSendBtn" class="zk-fp-send">&gt;_ SEND RESET LINK VIA MAIL</button>
-        <div id="zkFpStatus" class="zk-fp-status"></div>
-      </div>
-    `;
-    document.body.appendChild(b);
-
-    const close = () => b.classList.remove('open');
-    b.querySelector('#zkFpClose').addEventListener('click', close);
-    b.addEventListener('click', (e) => { if (e.target === b) close(); });
-
-    b.querySelector('#zkFpSendBtn').addEventListener('click', async () => {
-      const emailEl = b.querySelector('#zkFpEmail');
-      const statusEl = b.querySelector('#zkFpStatus');
-      const btn = b.querySelector('#zkFpSendBtn');
-      if (typeof window.zkSendPasswordReset === 'function') {
-        window.zkSendPasswordReset(emailEl, btn, statusEl);
-      } else {
-        const fbAuth = (typeof auth !== 'undefined' && auth) ? auth : (window.firebase && firebase.auth ? firebase.auth() : null);
-        const email = (emailEl.value || '').trim();
-        if (!fbAuth || !email) { statusEl.textContent = '> ENTER GMAIL FIRST'; return; }
-        try {
-          statusEl.textContent = '> SENDING RESET LINK...';
-          await fbAuth.sendPasswordResetEmail(email);
-          statusEl.textContent = `> RESET MAIL SENT TO ${email}`;
-        } catch (err) {
-          statusEl.textContent = `> FAILED [${err && err.code || 'err'}]`;
-        }
-      }
-    });
-    return b;
-  }
-
-  function openForgotModal(e){
-    const el = e.target && e.target.closest('button, a, div, span, [role="button"]');
-    if (!el || el.closest('#zkForgotBackdrop')) return;
-    const t = (el.textContent || '').toLowerCase().replace(/\s+/g, ' ').trim();
-    if (!t.includes('forgot_password') && !t.includes('forgot password') && !t.includes('forget password')) return;
-
-    e.preventDefault();
-    e.stopPropagation();
-    if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
-
-    const b = getBackdrop();
-    const input = b.querySelector('#zkFpEmail');
-    const status = b.querySelector('#zkFpStatus');
-    const formEmail = document.querySelector('input[type="email"]');
-    input.value = (formEmail && formEmail.value || '').trim();
-    status.textContent = '> READY TO SEND RESET LINK VIA MAIL';
-    b.classList.add('open');
-    setTimeout(() => input.focus(), 50);
-  }
-
-  // disabled pointerdown+click modal bind
-})();
-</script>
-
-
-<script>
-/* ZK404_INLINE_RESET_JS_V3 */
-(function(){
-  function findForgotEl(){
-    const nodes = Array.from(document.querySelectorAll('button, a, div, span, [role="button"]'));
-    return nodes.find(el => {
-      if (el.closest('.zk-inline-reset-wrap') || el.closest('#zkForgotBackdrop')) return false;
-      const t = (el.textContent || '').toLowerCase().replace(/\s+/g, ' ').trim();
-      return t === '> forgot_password?' || t === 'forgot_password?' || t.includes('forgot_password') || t.includes('forgot password') || t.includes('forget password');
-    }) || null;
-  }
-
-  async function sendLink(email, btn, statusEl){
+  sendBtn.addEventListener('click', async () => {
+    const emailInput = document.querySelector('#em, #authEmail, #email, input[type="email"]');
+    const email = (emailInput && emailInput.value || '').trim();
     const fbAuth = (typeof auth !== 'undefined' && auth) ? auth : (window.firebase && firebase.auth ? firebase.auth() : null);
-    if (!fbAuth) {
-      statusEl.textContent = '> AUTH NOT READY';
+
+    if (!email) { if (err) err.textContent = '> enter Gmail first'; return; }
+    if (!fbAuth) { if (err) err.textContent = '> auth not ready'; return; }
+    if (Date.now() < lockUntil) {
+      if (err) err.textContent = `> wait ${Math.ceil((lockUntil - Date.now()) / 1000)}s`;
       return;
     }
-    if (!email) {
-      statusEl.textContent = '> ENTER GMAIL ABOVE FIRST';
-      return;
-    }
-    if (btn.dataset.lockUntil && Date.now() < Number(btn.dataset.lockUntil)) {
-      const left = Math.ceil((Number(btn.dataset.lockUntil) - Date.now()) / 1000);
-      statusEl.textContent = `> WAIT ${left}s BEFORE RESEND`;
-      return;
-    }
+
+    sendBtn.disabled = true;
+    if (err) err.textContent = '> sending reset link...';
     try {
-      btn.disabled = true;
-      statusEl.textContent = '> SENDING RESET LINK...';
       await fbAuth.sendPasswordResetEmail(email);
-      btn.dataset.lockUntil = String(Date.now() + 60000);
-      statusEl.textContent = `> RESET LINK SENT TO ${email}`;
-    } catch (err) {
-      const code = (err && err.code) || 'unknown';
-      statusEl.textContent = `> FAILED [${code}]`;
+      lockUntil = Date.now() + 60000;
+      if (err) err.textContent = `> reset link sent to ${email}`;
+    } catch (ex) {
+      if (err) err.textContent = `> failed: ${(ex && ex.code) || 'error'}`;
     } finally {
-      setTimeout(() => { btn.disabled = false; }, 1200);
+      setTimeout(() => { sendBtn.disabled = false; }, 1200);
     }
-  }
-
-  function toggleInlineReset(forgotEl){
-    let wrap = forgotEl.nextElementSibling;
-    if (!wrap || !wrap.classList || !wrap.classList.contains('zk-inline-reset-wrap')) {
-      wrap = document.createElement('div');
-      wrap.className = 'zk-inline-reset-wrap';
-      wrap.innerHTML = `
-        <button type="button" class="zk-inline-reset-btn">&gt;_ SEND RESET LINK VIA MAIL</button>
-        <div class="zk-inline-reset-status"></div>
-      `;
-      forgotEl.insertAdjacentElement('afterend', wrap);
-
-      const btn = wrap.querySelector('.zk-inline-reset-btn');
-      const statusEl = wrap.querySelector('.zk-inline-reset-status');
-      btn.addEventListener('click', (ev) => {
-        ev.preventDefault();
-        ev.stopPropagation();
-        const emailInput = document.querySelector('input[type="email"], #authEmail, #email');
-        const email = (emailInput && emailInput.value ? emailInput.value : '').trim();
-        sendLink(email, btn, statusEl);
-      });
-    }
-    wrap.style.display = 'flex';
-    const emailInput = document.querySelector('input[type="email"], #authEmail, #email');
-    const email = (emailInput && emailInput.value ? emailInput.value : '').trim();
-    const statusEl = wrap.querySelector('.zk-inline-reset-status');
-    statusEl.textContent = email ? `> TARGET: ${email}` : '> TYPE GMAIL ABOVE & TAP SEND';
-  }
-
-  function onForgotClick(e){
-    const target = e.target && e.target.closest('button, a, div, span, [role="button"]');
-    if (!target || target.closest('.zk-inline-reset-wrap') || target.closest('#zkForgotBackdrop')) return;
-    const t = (target.textContent || '').toLowerCase().replace(/\s+/g, ' ').trim();
-    const isForgot = t === '> forgot_password?' || t === 'forgot_password?' || t.includes('forgot_password') || t.includes('forgot password') || t.includes('forget password');
-    if (!isForgot) return;
-
-    e.preventDefault();
-    e.stopPropagation();
-    if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
-    toggleInlineReset(target);
-  }
-
-  // disabled pointerdown+click double-bind
-  window.addEventListener('load', () => {
-    const f = findForgotEl();
-    if (f) f.style.cursor = 'pointer';
   });
-})();
-</script>
-
-
-<script>
-/* ZK404_INLINE_RESET_FIX_V4 */
-(function(){
-  let lastForgotOpen = 0;
-
-  function isForgotNode(el){
-    if (!el || el.closest('.zk-inline-reset-wrap') || el.closest('#zkForgotBackdrop')) return false;
-    const t = (el.textContent || '').toLowerCase().replace(/\s+/g, ' ').trim();
-    return t === '> forgot_password?' || t === 'forgot_password?' || t.includes('forgot_password') || t.includes('forgot password') || t.includes('forget password');
-  }
-
-  function showInlineButton(forgotEl){
-    let wrap = forgotEl.nextElementSibling;
-    if (!wrap || !wrap.classList || !wrap.classList.contains('zk-inline-reset-wrap')) {
-      wrap = document.createElement('div');
-      wrap.className = 'zk-inline-reset-wrap';
-      wrap.innerHTML = `
-        <button type="button" class="zk-inline-reset-btn" data-armed="0">&gt;_ SEND RESET LINK VIA MAIL</button>
-        <div class="zk-inline-reset-status"></div>
-      `;
-      forgotEl.insertAdjacentElement('afterend', wrap);
-
-      const btn = wrap.querySelector('.zk-inline-reset-btn');
-      const statusEl = wrap.querySelector('.zk-inline-reset-status');
-
-      btn.addEventListener('click', async (ev) => {
-        ev.preventDefault();
-        ev.stopPropagation();
-        if (typeof ev.stopImmediatePropagation === 'function') ev.stopImmediatePropagation();
-
-        // Guard against accidental ghost-click right after opening
-        if (Date.now() - lastForgotOpen < 450 || btn.dataset.armed !== '1') {
-          btn.dataset.armed = '1';
-          return;
-        }
-
-        const emailInput = document.querySelector('input[type="email"], #authEmail, #email');
-        const email = (emailInput && emailInput.value ? emailInput.value : '').trim();
-        const fbAuth = (typeof auth !== 'undefined' && auth) ? auth : (window.firebase && firebase.auth ? firebase.auth() : null);
-
-        if (!fbAuth) { statusEl.textContent = '> AUTH NOT READY'; return; }
-        if (!email) { statusEl.textContent = '> ENTER GMAIL ABOVE FIRST'; return; }
-        if (btn.dataset.lockUntil && Date.now() < Number(btn.dataset.lockUntil)) {
-          const left = Math.ceil((Number(btn.dataset.lockUntil) - Date.now()) / 1000);
-          statusEl.textContent = `> WAIT ${left}s BEFORE RESEND`;
-          return;
-        }
-
-        try {
-          btn.disabled = true;
-          statusEl.textContent = '> SENDING RESET LINK...';
-          await fbAuth.sendPasswordResetEmail(email);
-          btn.dataset.lockUntil = String(Date.now() + 60000);
-          statusEl.textContent = `> RESET LINK SENT TO ${email}`;
-        } catch (err) {
-          statusEl.textContent = `> FAILED [${(err && err.code) || 'unknown'}]`;
-        } finally {
-          setTimeout(() => { btn.disabled = false; }, 1200);
-        }
-      }, true);
-    }
-
-    const btn = wrap.querySelector('.zk-inline-reset-btn');
-    const statusEl = wrap.querySelector('.zk-inline-reset-status');
-    btn.dataset.armed = '0';
-    lastForgotOpen = Date.now();
-    wrap.style.display = 'flex';
-
-    const emailInput = document.querySelector('input[type="email"], #authEmail, #email');
-    const email = (emailInput && emailInput.value ? emailInput.value : '').trim();
-    statusEl.textContent = email ? `> TARGET: ${email}` : '> TYPE GMAIL ABOVE & TAP SEND';
-
-    setTimeout(() => { btn.dataset.armed = '1'; }, 500);
-  }
-
-  document.addEventListener('click', (e) => {
-    const target = e.target && e.target.closest('button, a, div, span, [role="button"]');
-    if (!isForgotNode(target)) return;
-    e.preventDefault();
-    e.stopPropagation();
-    if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
-    showInlineButton(target);
-  }, true);
 })();
 </script>
 
