@@ -367,6 +367,11 @@ h1::before, h1::after { content: none !important; display: none !important; }
 .zk-app-logo{width:28px;height:28px;border-radius:7px;object-fit:contain;background:#0b1116;border:1px solid rgba(0,255,163,.32);box-shadow:0 0 10px rgba(0,255,163,.14);padding:3px;filter:contrast(1.12) saturate(1.08);flex:0 0 28px}
 .zk-app-mono{width:28px;height:28px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;background:#091311;border:1px solid rgba(0,255,163,.4);color:#00ffa3;font-family:monospace;font-weight:700;font-size:12px;flex:0 0 28px}
 
+
+/* ZK404_HACK_ICON_V2 */
+.zk-app-logo{width:28px;height:28px;border-radius:7px;object-fit:cover;background:#070d12;border:1px solid rgba(0,255,163,.45);box-shadow:0 0 10px rgba(0,255,163,.22),inset 0 0 6px rgba(0,255,163,.12);padding:2px;filter:contrast(1.18) saturate(1.15);flex:0 0 28px}
+.zk-app-mono{width:28px;height:28px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;background:#070d12;border:1px solid rgba(0,255,163,.45);color:#00ffa3;font-family:monospace;font-weight:700;font-size:12px;text-shadow:0 0 8px rgba(0,255,163,.55);flex:0 0 28px}
+
 </style>
 </head>
 <body>
@@ -663,5 +668,82 @@ document.addEventListener('click', (e) => {
 });
 </script>
 
+<script>// ZK404_BRAND_LOGO_V1
+const ZK_ICON_CACHE = new Map();
+const ZK_STORE_ALIAS = {
+  x: 'x.com', twitter: 'x.com',
+  bkash: 'bkash.com', nagad: 'nagad.com.bd', rocket: 'dutchbanglabank.com',
+  chatgpt: 'openai', openai: 'openai',
+  gemini: 'gemini', claude: 'anthropic',
+  pubg: 'pubg mobile', freefire: 'free fire', ff: 'free fire',
+  yt: 'youtube', ig: 'instagram', fb: 'facebook', wa: 'whatsapp', tg: 'telegram'
+};
+
+window.zkResolvePlayIcon = async function(appName){
+  const raw = String(appName || '').trim();
+  if (!raw) return '';
+  const key = raw.toLowerCase();
+  if (ZK_ICON_CACHE.has(key)) return ZK_ICON_CACHE.get(key);
+
+  const query = ZK_STORE_ALIAS[key] || raw;
+  const slug = key.replace(/[^a-z0-9]/g, '');
+
+  // 1) Try SimpleIcons first (fast & crisp)
+  if (slug) {
+    const siUrl = `https://cdn.simpleicons.org/${slug}`;
+    try {
+      const res = await fetch(siUrl, { method: 'HEAD' });
+      if (res.ok) {
+        ZK_ICON_CACHE.set(key, siUrl);
+        return siUrl;
+      }
+    } catch (_) {}
+  }
+
+  // 2) Try iTunes Search API (covers huge Play/App Store catalog)
+  try {
+    const api = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=software&limit=1`;
+    const res = await fetch(api);
+    if (res.ok) {
+      const data = await res.json();
+      const icon = data && data.results && data.results[0] && (data.results[0].artworkUrl100 || data.results[0].artworkUrl60);
+      if (icon) {
+        ZK_ICON_CACHE.set(key, icon);
+        return icon;
+      }
+    }
+  } catch (_) {}
+
+  // 3) Fallback to domain favicon
+  const dom = key.includes('.') ? key : `${slug || key}.com`;
+  const fav = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=128`;
+  ZK_ICON_CACHE.set(key, fav);
+  return fav;
+};
+
+window.zkGetAppLogoUrl = function(name){
+  const key = String(name || '').trim().toLowerCase();
+  if (!key) return '';
+  if (ZK_ICON_CACHE.has(key)) return ZK_ICON_CACHE.get(key);
+  const query = ZK_STORE_ALIAS[key] || key;
+  const dom = query.includes('.') ? query : `${query.replace(/[^a-z0-9]/g, '')}.com`;
+  return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=128`;
+};
+
+window.zkRenderAppIcon = function(name, existingIconHtml){
+  const raw = String(name || '').trim();
+  if (!raw) return existingIconHtml || '';
+  const id = 'zk_ic_' + Math.random().toString(36).slice(2, 9);
+  const letter = (raw[0] || '?').toUpperCase();
+  const initialUrl = window.zkGetAppLogoUrl(raw);
+
+  window.zkResolvePlayIcon(raw).then((resolved) => {
+    const el = document.getElementById(id);
+    if (el && resolved && el.src !== resolved) el.src = resolved;
+  });
+
+  return `<img id="${id}" class="zk-app-logo" src="${initialUrl}" alt="${raw}" loading="lazy" onerror="this.outerHTML='<span class=\'zk-app-mono\'>${letter}</span>';">`;
+};
+// ZK404_BRAND_LOGO_V1_END</script>
 </body>
 </html>
