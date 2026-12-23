@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>MESSNIX Support</title>
+<style>body{margin:0;background:#08070c;color:#eeeaff;font-family:system-ui,sans-serif;padding:16px;max-width:420px;margin-inline:auto}input,button{box-sizing:border-box;width:100%;padding:11px;margin:4px 0;border-radius:12px;border:1px solid #2e2a3d;background:#17151f;color:#fff;font-size:.9rem}button{background:#8b7cf6;color:#0b0a10;font-weight:700;border:0}#chats button{background:#17151f;color:#fff;text-align:left;font-weight:400;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#cl{display:flex;flex-direction:column;gap:6px;height:55vh;overflow-y:auto;margin:8px 0}p{margin:0;padding:8px 12px;border-radius:14px;background:#262238;max-width:80%;align-self:flex-start;white-space:pre-wrap;overflow-wrap:anywhere}p.me{background:#8b7cf6;color:#0b0a10;align-self:flex-end}[hidden]{display:none!important}</style></head><body>
+<h2>MESSNIX Support</h2>
+<form id="login"><input id="em" type="email" placeholder="Admin Gmail" required><input id="pw" type="password" placeholder="Password" required><button>Log in</button></form><div id="msg"></div>
+<div id="chats" hidden></div>
+<div id="room" hidden><button id="back" type="button">← All chats</button><div id="cl"></div><form id="cf"><input id="ci" maxlength="1000" placeholder="Reply…" autocomplete="off"><button>Send</button></form></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig={
+apiKey:"AIzaSyAUpM_QJJ4Z1-t0XvsBGZUDDI2NmN-Np3E",
+authDomain:"zerokey404.firebaseapp.com",
+projectId:"zerokey404",
+storageBucket:"zerokey404.firebasestorage.app",
+messagingSenderId:"602994563084",
+appId:"1:602994563084:web:e612cc29eb85ee955bf629"
+};
+const app=firebase.initializeApp(firebaseConfig,'admin'),auth=app.auth(),col=app.firestore().collection('supportChats'),$=i=>document.getElementById(i);
+let ref,stopList,stopRoom;
+$('login').onsubmit=e=>{e.preventDefault();$('msg').textContent='';auth.signInWithEmailAndPassword($('em').value.trim(),$('pw').value).catch(()=>$('msg').textContent='Login failed.')};
+auth.onAuthStateChanged(u=>{if(!u)return;$('login').hidden=true;$('chats').hidden=false;
+stopList=col.orderBy('updatedAt','desc').limit(50).onSnapshot(q=>{const c=$('chats');c.textContent=q.empty?'No messages yet.':'';q.forEach(d=>{const b=document.createElement('button');b.textContent=d.id.slice(0,5)+': '+d.data().last;b.onclick=()=>open_(d.id);c.appendChild(b)})},()=>$('msg').textContent='No permission. Check the Firestore rules and verify this Gmail.')});
+function open_(id){ref=col.doc(id);$('chats').hidden=true;$('room').hidden=false;stopRoom&&stopRoom();
+stopRoom=ref.collection('msgs').orderBy('at').limitToLast(100).onSnapshot(q=>{const l=$('cl');l.textContent='';q.forEach(d=>{const p=document.createElement('p');p.textContent=d.data().text;if(d.data().from==='admin')p.className='me';l.appendChild(p)});l.scrollTop=l.scrollHeight})}
+$('back').onclick=()=>{stopRoom&&stopRoom();$('room').hidden=true;$('chats').hidden=false};
+$('cf').onsubmit=async e=>{e.preventDefault();const t=$('ci').value.trim();if(!t)return;$('ci').value='';
+try{await ref.collection('msgs').add({text:t,from:'admin',at:firebase.firestore.FieldValue.serverTimestamp()})}catch(x){$('ci').value=t;$('msg').textContent='Reply not sent.'}};
+</script></body></html>
