@@ -1114,7 +1114,7 @@ document.querySelector('#sx .ag').addEventListener('click',e=>{e.preventDefault(
 if(!$('auth').hidden||!u||!u.emailVerified){warn();return}w.classList.add('on');start()});
 $('cx').onclick=()=>w.classList.remove('on');
 $('cf').onsubmit=async e=>{e.preventDefault();const t=$('ci').value.trim();if(!t||!ref)return;$('ci').value='';
-try{const at=firebase.firestore.FieldValue.serverTimestamp();await ref.set({last:t,updatedAt:at});await ref.collection('msgs').add({text:t,from:'user',at})}catch(x){$('ci').value=t;bubble('Message not sent. Try again.')}}})();
+try{const at=firebase.firestore.FieldValue.serverTimestamp();await ref.set({last:t,updatedAt:at,email:firebase.auth().currentUser.email});await ref.collection('msgs').add({text:t,from:'user',at})}catch(x){$('ci').value=t;bubble('Message not sent. Try again.')}}})();
 </script>
 </body>
 </html>

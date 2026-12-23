@@ -3,7 +3,7 @@
 <h2>MESSNIX Support</h2>
 <form id="login"><input id="em" type="email" placeholder="Admin Gmail" required><input id="pw" type="password" placeholder="Password" required><button>Log in</button></form><div id="msg"></div>
 <div id="chats" hidden></div>
-<div id="room" hidden><button id="back" type="button">← All chats</button><div id="cl"></div><form id="cf"><input id="ci" maxlength="1000" placeholder="Reply…" autocomplete="off"><button>Send</button></form></div>
+<div id="room" hidden><button id="back" type="button">← All chats</button><h3 id="who" style="margin:8px 0;overflow-wrap:anywhere;color:#cfc7ff"></h3><div id="cl"></div><form id="cf"><input id="ci" maxlength="1000" placeholder="Reply…" autocomplete="off"><button>Send</button></form></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -20,8 +20,8 @@ const app=firebase.initializeApp(firebaseConfig,'admin'),auth=app.auth(),col=app
 let ref,stopList,stopRoom;
 $('login').onsubmit=e=>{e.preventDefault();$('msg').textContent='';auth.signInWithEmailAndPassword($('em').value.trim(),$('pw').value).catch(()=>$('msg').textContent='Login failed.')};
 auth.onAuthStateChanged(u=>{if(!u)return;$('login').hidden=true;$('chats').hidden=false;
-stopList=col.orderBy('updatedAt','desc').limit(50).onSnapshot(q=>{const c=$('chats');c.textContent=q.empty?'No messages yet.':'';q.forEach(d=>{const b=document.createElement('button');b.textContent=d.id.slice(0,5)+': '+d.data().last;b.onclick=()=>open_(d.id);c.appendChild(b)})},()=>$('msg').textContent='No permission. Check the Firestore rules and verify this Gmail.')});
-function open_(id){ref=col.doc(id);$('chats').hidden=true;$('room').hidden=false;stopRoom&&stopRoom();
+stopList=col.orderBy('updatedAt','desc').limit(50).onSnapshot(q=>{const c=$('chats');c.textContent=q.empty?'No messages yet.':'';q.forEach(d=>{const b=document.createElement('button');const who=d.data().email||d.id.slice(0,5);b.textContent=who+' — '+d.data().last;b.onclick=()=>open_(d.id,who);c.appendChild(b)})},()=>$('msg').textContent='No permission. Check the Firestore rules and verify this Gmail.')});
+function open_(id,who){$('who').textContent='Chatting with: '+who;ref=col.doc(id);$('chats').hidden=true;$('room').hidden=false;stopRoom&&stopRoom();
 stopRoom=ref.collection('msgs').orderBy('at').limitToLast(100).onSnapshot(q=>{const l=$('cl');l.textContent='';q.forEach(d=>{const p=document.createElement('p');p.textContent=d.data().text;if(d.data().from==='admin')p.className='me';l.appendChild(p)});l.scrollTop=l.scrollHeight})}
 $('back').onclick=()=>{stopRoom&&stopRoom();$('room').hidden=true;$('chats').hidden=false};
 $('cf').onsubmit=async e=>{e.preventDefault();const t=$('ci').value.trim();if(!t)return;$('ci').value='';
