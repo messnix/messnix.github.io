@@ -605,7 +605,7 @@ body:has(#auth:not([hidden])) #sx .orb{width:28px;height:28px}
 #cw.on{opacity:1;visibility:visible;transform:none}
 #cw header{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #2e2a3d;color:#fff;font-weight:700}
 #cw button{width:auto;min-height:0;margin:0;border:0;border-radius:12px;padding:8px 14px;background:#8b7cf6;color:#0b0a10;font:700 .85rem Figtree,sans-serif;box-shadow:none}
-#cx{background:#2c2940!important;color:#fff!important}
+#chx{background:#2c2940!important;color:#fff!important}
 #cl{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
 #cl p{margin:0;max-width:80%;padding:8px 12px;border-radius:14px;font-size:.85rem;white-space:pre-wrap;overflow-wrap:anywhere;background:#262238;color:#eeeaff;align-self:flex-start}
 #cl p.me{background:#8b7cf6;color:#0b0a10;align-self:flex-end}
@@ -630,6 +630,59 @@ body:has(#auth[hidden]) main{padding-bottom:96px!important}
 #lh .lh-h,body:has(#auth:not([hidden])) .lh-h{display:table;margin:6px auto 0;padding:6px 16px;font-size:.9rem;font-weight:800;color:#fff;border-radius:10px;background:linear-gradient(90deg,#8b7cf600,#8b7cf666,#8b7cf600);border-block:1px solid #cfc7ff88;text-shadow:0 0 12px #a99cff}
 #lh a,body:has(#auth:not([hidden])) #lh a{margin-top:9px;padding:5px 12px;font-size:.72rem}
 </style>
+<style>
+/* Password panels and gear */
+:is(#cm,#md,#rpm):not([hidden]){position:fixed;inset:0;z-index:9600;display:flex!important;align-items:center;justify-content:center;padding:18px;background:#05040ae6!important}
+:is(#cm,#md,#rpm) .box{width:100%;max-width:320px;padding:22px 18px!important;border-radius:22px!important;border:1px solid #8b7cf655!important;border-top-color:#cfc7ff!important;background:linear-gradient(165deg,#231e36,#121018 65%)!important;font-family:Figtree,sans-serif;text-align:center}
+:is(#cm,#md,#rpm) h2{margin:0 0 4px;color:#fff!important;font:800 1.15rem Figtree,sans-serif!important;text-shadow:none!important}
+:is(#cm,#md,#rpm) h2::before{content:'🔐';display:block;font-size:1.6rem;margin-bottom:6px}
+:is(#cm,#md,#rpm) .note{color:#9a96ab;font-size:.75rem}:is(#cm,#md,#rpm) .msg{color:#ffc46b;font-size:.75rem;text-shadow:none}
+:is(#cm,#md,#rpm) input:not([type=checkbox]){width:100%;box-sizing:border-box;height:42px;margin:4px 0!important;padding:0 12px!important;font-size:.85rem}
+:is(#cm,#md,#rpm) .sh{display:flex;gap:6px;align-items:center;color:#9a96ab;font-size:.75rem}
+:is(#cm,#md,#rpm) .row{display:flex;gap:8px;margin-top:8px}:is(#cm,#md,#rpm) .row button{flex:1;height:40px;font:700 .85rem Figtree,sans-serif!important;border-radius:99px!important}
+:is(#cm,#md,#rpm) .row button.g{background:#2c2940!important;color:#eeeaff!important}
+#gear{width:44px;height:44px;border-radius:15px!important;display:grid;place-items:center;background:linear-gradient(160deg,#2a2342,#121018)!important;border:1px solid #cfc7ff88!important;box-shadow:inset 0 1px 0 #ffffff22,0 8px 20px #000a,0 0 18px #8b7cf688!important;transition:transform .3s}
+:is(#cm,#md,#rpm) input::placeholder{color:#77738c!important}
+#gear svg{stroke:#e4deff}#gear:active{transform:rotate(60deg) scale(.95)}
+</style>
+<style>
+/* Glow loader */
+#ld{position:fixed;inset:0;z-index:9550;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;background:#06050ccc;color:#e4deff;font:700 .9rem Figtree,sans-serif;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#ld.on{opacity:1;visibility:visible}
+#ld i{width:58px;height:58px;border-radius:50%;background:conic-gradient(#8b7cf600,#35e0d0,#8b7cf6,#ff5fa2);-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(farthest-side,#0000 calc(100% - 6px),#000 calc(100% - 5px));animation:ldr .8s linear infinite}
+#ld div{position:relative;display:grid;place-items:center}#ld div::before{content:'';position:absolute;width:58px;height:58px;border-radius:50%;box-shadow:0 0 30px 6px #8b7cf699;animation:ldg 1.2s ease-in-out infinite alternate}
+@keyframes ldr{to{transform:rotate(360deg)}}@keyframes ldg{from{opacity:.25}to{opacity:1}}
+</style>
+<style>
+/* Small signature loader: five bars rise in an M shape */
+#ld{gap:9px;font-size:.72rem;letter-spacing:.06em}
+#ld .mx{display:flex;gap:3px;align-items:center;height:26px}#ld .mx::before{content:none}
+#ld .mx b{width:4px;height:26px;border-radius:4px;background:linear-gradient(#fff,#a99cff 45%,#35e0d0);box-shadow:0 0 10px #8b7cf6;animation:mx .9s cubic-bezier(.4,0,.2,1) infinite alternate;transform:scaleY(.28)}
+#ld .mx b:nth-child(2){animation-delay:.12s}#ld .mx b:nth-child(3){animation-delay:.24s}#ld .mx b:nth-child(4){animation-delay:.36s}#ld .mx b:nth-child(5){animation-delay:.48s}
+@keyframes mx{to{transform:scaleY(1)}}
+</style>
+<style>
+/* Logos always stay inside their box */
+body img.logo{box-sizing:border-box!important;display:inline-block;flex:0 0 auto!important;object-fit:contain!important;overflow:hidden;margin:0!important;padding:2px!important;width:24px!important;height:24px!important;min-width:0!important;min-height:0!important;max-width:24px!important;max-height:24px!important;border-radius:7px!important}
+body #open .tb img.logo{width:18px!important;height:18px!important;max-width:18px!important;max-height:18px!important;padding:1px!important;border-radius:5px!important}
+body #open .item .nm img.logo{width:28px!important;height:28px!important;max-width:28px!important;max-height:28px!important;justify-self:center;align-self:center}
+body .sc img.logo{width:20px!important;height:20px!important;max-width:20px!important;max-height:20px!important}
+</style>
+<style>
+/* Fields stay inside the card; picker icon sits centred */
+#open input:not([type=checkbox]),#open textarea{box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
+#open .fw,#open details{box-sizing:border-box;max-width:100%;min-width:0}
+#open .fw{margin:4px 0}
+body #open .fw input{height:44px!important;margin:0!important;padding:0 14px!important;line-height:normal}
+body #open .fw.has input{padding-left:46px!important}
+body #open .fw .lg{top:50%!important;left:12px!important;width:24px!important;height:24px!important;transform:translateY(-50%);animation:none!important}
+body #open .fw.has .lg{display:flex!important;align-items:center;justify-content:center}
+#open .fw .lg svg{width:22px;height:22px}
+</style>
+<script>
+/* If a logo cannot load, show a neat letter badge instead of a broken picture */
+document.addEventListener('error',e=>{const i=e.target;if(!i.classList||!i.classList.contains('logo')||i.onerror||i.src.startsWith('data:'))return;const m=i.src.match(/domain=(?:mail\.)?([a-z0-9])/i),c=(m?m[1]:'?').toUpperCase();i.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#8b7cf6"/><text x="16" y="23" font-family="sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#fff">'+c+'</text></svg>')},true);
+</script>
 </head>
 <body>
 <canvas id="bgr" aria-hidden="true"></canvas><div class="beam"></div><div id="g404" aria-hidden="true"><b>404</b><span>&gt; SIGNAL LOST // RECONNECTING...</span></div>
@@ -766,7 +819,7 @@ const HK={
 };
 const gk=n=>{n=(n||'').toLowerCase();return n.includes('gmail')?'gmail':n.includes('yahoo')?'yahoo':n.includes('binance')?'binance':n.includes('gate')?'gate':n.includes('telegram')?'telegram':n.includes('kucoin')?'kucoin':n.includes('bybit')?'bybit':n.includes('efootball')||n.includes('konami')?'efootball':n.includes('clash')?'clash':/facebook|instagram|youtube|whatsapp|tiktok|twitter|snapchat|reddit|medium|threads|^x$/.test(n)?'social':'other'};
 let tab='gmail';const GO=['gmail','social','yahoo','binance','gate','telegram','kucoin','bybit','efootball','clash','other'],GN={gmail:'Gmail',social:'Social',yahoo:'Yahoo',binance:'Binance',gate:'Gate.io',telegram:'Telegram',kucoin:'KuCoin',bybit:'Bybit',efootball:'Konami',clash:'Clash',other:'Other'};
-function SI(n){const D={Facebook:'facebook.com',Instagram:'instagram.com',WhatsApp:'whatsapp.com',bKash:'bkash.com',Nagad:'nagad.com.bd',Gmail:'mail.google.com',Yahoo:'yahoo.com',YouTube:'youtube.com',Telegram:'telegram.org',Binance:'binance.com','Gate.io':'gate.io',X:'x.com',Reddit:'reddit.com',Medium:'medium.com',Threads:'threads.net',KuCoin:'kucoin.com',Konami:'konami.com',eFootball:'konami.com','Clash of Clans':'supercell.com',Bybit:'bybit.com'},k=Object.keys(D).find(x=>x.toLowerCase()===String(n).trim().toLowerCase());if(k)return '<img class="logo" alt="" width="28" height="28" referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?domain='+D[k]+'&sz=128">';
+function SI(n){const D={Facebook:'facebook.com',Instagram:'instagram.com',WhatsApp:'whatsapp.com',bKash:'bkash.com',Nagad:'nagad.com.bd',Gmail:'mail.google.com',Yahoo:'yahoo.com',YouTube:'youtube.com',Telegram:'telegram.org',Binance:'binance.com','Gate.io':'gate.io',X:'x.com',Reddit:'reddit.com',Medium:'medium.com',Threads:'threads.net',KuCoin:'kucoin.com',Konami:'konami.com',eFootball:'konami.com','Clash of Clans':'supercell.com',Bybit:'bybit.com'},k=Object.keys(D).find(x=>x.toLowerCase()===String(n).trim().toLowerCase());if(k){const fav='https://www.google.com/s2/favicons?domain='+D[k]+'&sz=128',src=k==='Gmail'?'https://www.gstatic.com/images/branding/product/2x/gmail_2020q4_48dp.png':fav;return '<img class="logo" alt="" width="28" height="28" referrerpolicy="no-referrer" src="'+src+'" onerror="this.onerror=null;this.src=\''+fav+'\'">'}
   const s=(n||'').trim().toLowerCase();
   for(const k of Object.keys(HK)){if(s===k||s.includes(k))return HK[k]}
   const ch=((n||'A').trim()[0]||'A').toUpperCase().replace(/[^A-Z0-9]/g,'A');
@@ -775,7 +828,7 @@ function SI(n){const D={Facebook:'facebook.com',Instagram:'instagram.com',WhatsA
 const ICON=new Proxy({},{get:(_,k)=>HK[k]||HK.other});
 
 
-function render(){const l=$('list');l.innerHTML='';if(!items.length){l.innerHTML='<p class="note">No passwords yet. Search an app above and save your first one.</p>';return}
+function render(){items.forEach(x=>{if(/^efootball$/i.test(x.s))x.s='Konami'});const l=$('list');l.innerHTML='';if(!items.length){l.innerHTML='<p class="note">No passwords yet. Search an app above and save your first one.</p>';return}
 const cnt=k=>items.filter(x=>gk(x.s)===k).length;if(!cnt(tab))tab=GO.find(cnt)||'gmail';const tb=document.createElement('div');tb.className='tabs';GO.forEach(k=>{if(k==='other'&&!cnt(k))return;const b=document.createElement('button');b.className='tb'+(k===tab?' on':'');b.innerHTML=(SI(GN[k]).startsWith('<img')?SI(GN[k]):(HK[k]||HK.other))+'<span>'+GN[k]+'</span><small>'+cnt(k)+'</small>';b.onclick=()=>{tab=k;idle();render()};tb.appendChild(b)});l.appendChild(tb);
 items.filter(x=>gk(x.s)===tab).forEach(it=>{const d=document.createElement('div');d.className='item';const s=document.createElement('strong');s.className='nm';s.innerHTML=SI(it.s);const t=document.createElement('span');t.textContent=it.s;t.style.cssText='color:#fff;font-size:1.02rem;font-weight:700;text-shadow:0 0 14px #5ee7ff77';s.appendChild(t);const u=document.createElement('span');u.textContent=it.u;const r=document.createElement('div');r.className='row';
 const mk=(txt,f)=>{const b=document.createElement('button');b.className='g';b.textContent=txt;b.onclick=()=>{idle();f(b)};r.appendChild(b)};
@@ -1095,7 +1148,7 @@ new MutationObserver(()=>{if(/^Reset link sent/.test(err.textContent))setTimeout
 /* Labels for the small icon buttons */
 (()=>{const l=document.getElementById('list'),tag=()=>l.querySelectorAll('.item .row button').forEach(b=>{const t=b.textContent;if(b.dataset.t!==t){b.dataset.t=t;b.title=t;b.setAttribute('aria-label',t)}});new MutationObserver(tag).observe(l,{childList:true,subtree:true,characterData:true});tag()})();
 </script>
-<div id="cw" role="dialog" aria-label="Live agent chat"><header><span class="ch"><span class="orb"><i class="fa-solid fa-headset" aria-hidden="true"></i></span><span>Live agent<small>24/7 support</small></span></span><button id="cx" type="button" aria-label="Close chat">✕</button></header><div id="cl" aria-live="polite"></div><form id="cf"><input id="ci" maxlength="1000" placeholder="Write a message…" aria-label="Message" autocomplete="off"><button id="cs">Send</button></form></div>
+<div id="cw" role="dialog" aria-label="Live agent chat"><header><span class="ch"><span class="orb"><i class="fa-solid fa-headset" aria-hidden="true"></i></span><span>Live agent<small>24/7 support</small></span></span><button id="chx" type="button" aria-label="Close chat">✕</button></header><div id="cl" aria-live="polite"></div><form id="cf"><input id="ci" maxlength="1000" placeholder="Write a message…" aria-label="Message" autocomplete="off"><button id="chs">Send</button></form></div>
 <script>
 /* In-site support chat. Uses its own Firebase app so it never touches the vault login. */
 (()=>{const $=i=>document.getElementById(i),w=$('cw'),l=$('cl');let ref,starting;
@@ -1108,13 +1161,31 @@ function start(){const u=window.firebase&&firebase.apps.length&&firebase.auth().
 if(!u||!u.emailVerified||!$('auth').hidden){note('Log in to chat with us.');return}
 if(ref)return;note('Connecting…');
 const r=firebase.firestore().collection('supportChats').doc(u.uid);ref=r;
-stop=r.collection('msgs').orderBy('at').limitToLast(100).onSnapshot(q=>{l.textContent='';bubble('Hi! Write your problem here. We will reply in this chat.');q.forEach(d=>bubble(d.data().text,d.data().from==='user'));l.scrollTop=l.scrollHeight},()=>{ref=null;note('Chat is not available right now.')})}
+stop=r.collection('msgs').orderBy('at').limitToLast(100).onSnapshot(q=>{l.textContent='';bubble('Hi! Write your problem here. We will reply in this chat.');q.forEach(d=>bubble(d.data().text,d.data().from==='user'));const z=q.docs[q.docs.length-1];if(z&&z.data().from==='user')bubble('✨ Thank you for reaching out. A dedicated MESSNIX agent will join you personally within 5 minutes. Please stay with us.');l.scrollTop=l.scrollHeight},()=>{ref=null;note('Chat is not available right now.')})}
 new MutationObserver(()=>{if(!$('auth').hidden)end()}).observe($('auth'),{attributes:true,attributeFilter:['hidden']});
 document.querySelector('#sx .ag').addEventListener('click',e=>{e.preventDefault();const u=window.firebase&&firebase.apps.length&&firebase.auth().currentUser;
 if(!$('auth').hidden||!u||!u.emailVerified){warn();return}w.classList.add('on');start()});
-$('cx').onclick=()=>w.classList.remove('on');
+$('chx').onclick=()=>w.classList.remove('on');
 $('cf').onsubmit=async e=>{e.preventDefault();const t=$('ci').value.trim();if(!t||!ref)return;$('ci').value='';
 try{const at=firebase.firestore.FieldValue.serverTimestamp();await ref.set({last:t,updatedAt:at,email:firebase.auth().currentUser.email});await ref.collection('msgs').add({text:t,from:'user',at})}catch(x){$('ci').value=t;bubble('Message not sent. Try again.')}}})();
+</script>
+<div id="ld" role="status" aria-live="polite"><div class="mx" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div><span id="ldt"></span></div>
+<script>
+/* Loading animation for login, sign up, save and password change */
+(()=>{const $=i=>document.getElementById(i),box=$('ld');
+const wrap=(id,text)=>{const b=$(id),run=b&&b.onclick;if(!run)return;let busy=false;
+b.onclick=async function(e){if(busy)return;busy=true;let at=0;const t=setTimeout(()=>{at=Date.now();$('ldt').textContent=text();box.classList.add('on')},100);
+try{await run.call(this,e)}finally{clearTimeout(t);if(at)await new Promise(r=>setTimeout(r,Math.max(0,600-(Date.now()-at))));box.classList.remove('on');busy=false}}};
+/* Change password */
+const msg=t=>$('ce').textContent=t,clear=()=>{$('c0').value=$('c1').value=$('c2').value='';msg('')};
+$('cc').onchange=()=>['c0','c1','c2'].forEach(i=>$(i).type=$('cc').checked?'text':'password');
+$('cx').addEventListener('click',clear);
+$('cs').onclick=async()=>{const a=$('c0').value,n=$('c1').value;msg('');
+if(!a){msg('Enter your current password.');return}if(n.length<8){msg('Use at least 8 characters for the new password.');return}if(n!==$('c2').value){msg('The two new passwords do not match.');return}
+try{const u=firebase.auth().currentUser;await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,a));await u.updatePassword(n);VR=await vh(n);clear();msg('✓ Password changed.');setTimeout(()=>{$('cm').hidden=true;msg('')},1500)}
+catch(x){msg(/wrong-password|invalid-credential|invalid-login/.test((x&&x.code)||'')?'Current password is wrong.':'Could not change the password. Please try again.')}};
+wrap('go',()=>$('mp2').hidden?'Signing in…':'Creating your account…');
+wrap('add',()=>'Saving…');wrap('bb',()=>'Saving all…');wrap('cs',()=>'Updating password…');wrap('vb',()=>'Please wait…')})();
 </script>
 </body>
 </html>
