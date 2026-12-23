@@ -370,11 +370,76 @@ h1::before, h1::after { content: none !important; display: none !important; }
 #zkFgtSend{background:rgba(0,255,163,.12);color:#00ffa3;border:1px solid rgba(0,255,163,.55);border-radius:6px;padding:7px 12px;font-family:monospace;font-size:11px;cursor:pointer}
 #zkFgtSend:disabled{opacity:.6;cursor:not-allowed}
 
+
+/* MESSNIX pull-cord login reveal */
+#auth{background:radial-gradient(ellipse at 50% 18%,#163b2a 0%,#06170f 48%,#020a06 100%);border:1px solid #39ff8866;border-radius:20px;padding:18px;box-shadow:0 0 34px #39ff8820,inset 0 0 30px #39ff880d}
+#auth>#rain{z-index:0}
+.lamp-stage{position:relative!important;z-index:3!important;min-height:245px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:12px 0 0 clamp(18px,9vw,48px);text-align:center;overflow:visible}
+.lamp-glow{position:absolute;left:0;top:64px;width:190px;height:140px;border-radius:50%;background:radial-gradient(ellipse,#b6ff8a2b 0%,#39ff8812 42%,transparent 72%);filter:blur(8px);pointer-events:none;transition:opacity .5s,transform .5s}
+.lamp-shade{position:relative;width:104px;height:66px;margin-top:0;background:linear-gradient(145deg,#e8ffc9,#8fbd78 45%,#426d48);clip-path:polygon(22% 0,78% 0,100% 88%,0 88%);filter:drop-shadow(0 0 12px #baff8a66);z-index:2}
+.lamp-shade span{position:absolute;inset:0;background:linear-gradient(90deg,#ffffff44,transparent 45%,#173d25aa);clip-path:polygon(22% 0,78% 0,100% 88%,0 88%)}
+.lamp-stem{width:8px;height:28px;background:linear-gradient(90deg,#476d4c,#d2edb5,#45694a);border-radius:4px}
+.lamp-base{width:66px;height:10px;border-radius:50%;background:linear-gradient(#d8efbd,#567c56);box-shadow:0 3px 8px #0009}
+.lamp-cord-wrap{height:72px;position:relative!important;z-index:5!important;margin-top:-2px}
+.lamp-cord{display:flex;flex-direction:column;align-items:center;gap:0;width:44px;height:72px;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important;touch-action:pan-y;cursor:grab}
+.cord-line{display:block;width:2px;height:46px;background:linear-gradient(#d5e9c0,#a8c68d);box-shadow:0 0 5px #baff8a88}
+.cord-pull{display:block;width:13px;height:20px;border-radius:3px 3px 7px 7px;background:linear-gradient(90deg,#6e925f,#d2efb1,#6e925f);box-shadow:0 0 10px #baff8a55}
+.lamp-cord:active{transform:translateY(12px)!important}
+.lamp-hint{position:absolute;right:0;top:91px;width:43%;margin:0;color:#b8e9a5;font:600 10px/1.5 ui-monospace,monospace;letter-spacing:1.15px;text-shadow:0 0 9px #39ff8866}
+.auth-controls{position:relative!important;z-index:2!important;display:none;opacity:0;transform:translateY(18px);border-top:1px solid #39ff8833;padding-top:16px}
+#auth.revealed .auth-controls{display:block;animation:lampReveal .65s cubic-bezier(.2,.8,.2,1) forwards}
+#auth.revealed .lamp-glow{opacity:.45;transform:scale(1.15)}
+#auth.revealed .lamp-hint{color:#e1ffd5}
+@keyframes lampReveal{to{opacity:1;transform:none}}
+@media(max-width:380px){.lamp-stage{min-height:226px;padding-left:12px}.lamp-hint{font-size:9px;letter-spacing:.45px;width:45%}}
+@media(prefers-reduced-motion:reduce){#auth.revealed .auth-controls{animation:none;opacity:1;transform:none}}
+
+
+/* Login card with dodging button */
+#auth .auth-controls{background:#17151f;border:1px solid #8b7cf6aa;border-radius:18px;padding:18px 16px;font-family:Figtree,system-ui,sans-serif;box-shadow:0 0 30px #8b7cf633}
+#auth .auth-controls .gt,#auth .auth-controls .st{display:none}
+.wb{margin:0;font:700 1.35rem Figtree,sans-serif;color:#fff}.wbs{margin:2px 0 8px;color:#9a96ab;font-size:.82rem}
+#auth .auth-controls .tl{color:#a99cff;text-shadow:none}
+#auth .auth-controls input:not([type=checkbox]){background:#100e17;border:1px solid #2e2a3d;border-radius:10px;color:#eeeaff;font-family:inherit;letter-spacing:0;caret-color:#a99cff}
+#auth .auth-controls input:not([type=checkbox]):focus{border-color:#8b7cf6;box-shadow:0 0 0 3px #8b7cf640}
+#auth .auth-controls ::placeholder{color:#6f6a82}
+#auth .auth-controls .at button{color:#9a96ab;background:transparent;border-color:#2e2a3d;box-shadow:none}
+#auth .auth-controls .at button.on{background:#2a2545;color:#fff;border-color:#8b7cf6}
+#auth .auth-controls .sh{color:#9a96ab}#auth .auth-controls .sh input{border-color:#8b7cf6}
+#auth .auth-controls .sh input:checked{background:#a99cff;box-shadow:none}
+#auth .auth-controls .lk{color:#a99cff}
+#dock{position:relative;z-index:3;margin:6px 0;padding:8px;border-radius:999px;background:#0b0a10;display:flex;justify-content:center}
+#auth #dock #go{width:48%;margin:0;border-radius:999px;background:#2c2940;color:#eeeaff;font:600 .85rem Figtree,sans-serif;letter-spacing:0;box-shadow:none;transition:transform .22s cubic-bezier(.3,1.5,.5,1),background .3s}
+#auth #dock.ready #go{width:100%;background:#8b7cf6;color:#0b0a10;box-shadow:0 0 20px #8b7cf699}
+
+/* Login screen: header + card only */
+#lh{display:none;text-align:center}
+body:has(#auth:not([hidden])){background:#08070c linear-gradient(#ffffff08 1px,#0000 1px) 0 0/100% 40px}
+body:has(#auth:not([hidden])) main{padding:36px 18px}
+body:has(#auth:not([hidden])) main>:not(#lh):not(#vault),body:has(#auth:not([hidden])) #vault>:not(#auth){display:none!important}
+body:has(#auth:not([hidden])) #lh{display:block}
+.lh-n{margin:0;font:800 2.6rem Syne,sans-serif;color:#fff}.lh-h{margin:2px 0;color:#a99cff;font-weight:600}#lh a{color:#9a96ab;font-size:.85rem}
+body:has(#auth:not([hidden])) #vault,body:has(#auth:not([hidden])) #auth{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin-top:24px;overflow:visible;opacity:1;transform:none}
+#auth::before,#auth::after,#vault::after,#rain,#auth .at,#auth .tl:empty{display:none!important}
+#auth .auth-controls{max-width:360px;margin:0 auto;padding:22px 18px!important;border:1px solid #8b7cf655!important;border-top:2px solid #cfc7ff!important;border-bottom:2px solid #cfc7ff!important}
+.fl{display:flex;justify-content:space-between;align-items:center;margin:10px 0 4px;font-size:.8rem;color:#d8d5e6}
+#auth #fgt{margin:0;padding:0;font:600 .8rem Figtree,sans-serif;letter-spacing:0}#auth #fgt[hidden],#auth #rsv[hidden]{display:none}
+.f{position:relative}.f i,.eye{position:absolute;right:12px;top:calc(50% - 4px);transform:translateY(-50%)}
+.f i{display:none;width:18px;height:18px;border-radius:50%;background:#8b7cf6;color:#fff;font:700 11px/18px sans-serif;text-align:center}.f.v i{display:block}
+.eye{cursor:pointer;opacity:.45}.eye input{position:absolute;opacity:0;width:1px}.eye:has(:checked){opacity:1}.eye:has(:focus-visible){outline:2px solid #a99cff}
+#auth .f input{padding-right:42px!important}
+.su{margin:12px 0 0;padding-top:12px;border-top:1px solid #2e2a3d;text-align:center;font-size:.82rem;color:#9a96ab}
+#auth #sua{background:none;box-shadow:none;border:0;padding:4px;color:#a99cff;font:600 .82rem Figtree,sans-serif}
+#auth .auth-controls{opacity:1!important;transform:none!important;animation:none!important}
+body:has(#auth:not([hidden]))>:is(#bgr,.beam,#g404,#gear){display:none!important}
+#auth .auth-controls #fgt{color:#a99cff!important;text-shadow:none!important}
+#auth:not(.ok) .tl{display:none}
 </style>
 </head>
 <body>
 <canvas id="bgr" aria-hidden="true"></canvas><div class="beam"></div><div id="g404" aria-hidden="true"><b>404</b><span>&gt; SIGNAL LOST // RECONNECTING...</span></div>
 <main>
+  <header id="lh"><p class="lh-n">MESSNIX</p><p class="lh-h">Your private password vault</p><a href="https://rahim.web.app" target="_blank" rel="noopener noreferrer">Created by Rahim ↗</a></header>
   <p class="tag"><b>ENCRYPTED</b><b>ZERO TRACE</b><b>ZEROKEY SHIELD</b></p>
   <h1 data-t="MESSNIX">MESSNIX</h1>
   <div class="creator-row">
@@ -397,16 +462,21 @@ h1::before, h1::after { content: none !important; display: none !important; }
   <section id="vault" class="rv">
     <h2>Password vault</h2>
     <p class="note" id="note"></p>
-    <div id="auth"><canvas id="rain"></canvas><div class="gt">SECURE VAULT</div><div class="tl" id="tl"></div><div class="st"><span><i></i>ENCRYPTED</span><span>AES-256-GCM</span><span>PBKDF2</span></div>
-      <div class="at"><button type="button" id="tabL" class="on">Log in</button><button type="button" id="tabC">Create account</button></div>
-      <input id="un" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="Gmail address">
-      <input id="mp" type="password" autocomplete="off" placeholder="Password">
-      <input id="mp2" type="password" autocomplete="off" placeholder="Repeat password" hidden>
-      <label class="sh"><input type="checkbox" id="sh1">Show password</label>
-      <button id="go"></button>
-      <button type="button" id="fgt" class="lk">&gt; forgot_password?</button>
-      <button type="button" id="rsv" class="lk" hidden>&gt; resend_verification_mail</button>
-      <p class="msg" id="err"></p>
+    <div id="auth" class="revealed"><canvas id="rain"></canvas>
+      <div class="auth-controls" id="authControls">
+        <h3 class="wb">Welcome back</h3><p class="wbs">Enter your details. Until then, good luck catching the button.</p><div class="gt">SECURE VAULT</div><div class="tl" id="tl"></div><div class="st"><span><i></i>ENCRYPTED</span><span>AES-256-GCM</span><span>PBKDF2</span></div>
+        <div class="at"><button type="button" id="tabL" class="on">Log in</button><button type="button" id="tabC">Create account</button></div>
+        <p class="fl">Work email</p><div class="f em"><input id="un" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@gmail.com"><i>✓</i></div>
+        <div class="fl"><span>Password</span><button type="button" id="fgt" class="lk">Lost it?</button></div>
+        <div class="f"><input id="mp" type="password" autocomplete="off" placeholder="Min. 8 characters"><label class="eye" title="Show password"><input type="checkbox" id="sh1" aria-label="Show password">👁</label></div>
+        <input id="mp2" type="password" autocomplete="off" placeholder="Repeat password" hidden>
+        
+        <div id="dock"><button id="go"></button></div>
+        
+        <button type="button" id="rsv" class="lk" hidden>&gt; resend_verification_mail</button>
+        <p class="msg" id="err"></p>
+        <p class="su"><span id="suq">Don’t have an account?</span> <button type="button" id="sua">Sign up free</button></p>
+      </div>
     </div>
     <div id="open" hidden>
       <div class="fw"><span class="lg"></span><input id="fs" placeholder="Search app (e.g. Facebook, imo, bKash)" autocomplete="off"></div>
@@ -519,7 +589,7 @@ mk('Copy',async b=>{if(!await ask('Copy password','Enter your account password t
 mk('Delete',async b=>{if(!await ask('Delete password','Enter your account password to delete '+it.s+' ('+it.u+').'))return;await col().doc(it.id).delete()});
 d.append(s,u,p,r);l.appendChild(d)})}
 
-function upd(){if(PEND){try{auth&&auth.signOut()}catch(e){}PEND=null}$('rsv').hidden=true;setTimeout(lkTick,0);const c=MODE==='create';$('mp2').hidden=!c;$('fgt').hidden=c;$('go').textContent=c?'> CREATE ACCOUNT_':'> ACCESS VAULT_';$('tabL').classList.toggle('on',!c);$('tabC').classList.toggle('on',c);$('note').textContent=c?'Create your account with Gmail and a password. Verify your email before opening your vault.':'Log in with your Gmail and password to open your vault. 5 wrong passwords = locked for 15 min.'}
+function upd(){if(PEND){try{auth&&auth.signOut()}catch(e){}PEND=null}$('rsv').hidden=true;setTimeout(lkTick,0);const c=MODE==='create';$('mp2').hidden=!c;$('fgt').hidden=c;$('go').textContent=c?'Create account':'Continue';$('tabL').classList.toggle('on',!c);$('tabC').classList.toggle('on',c);$('note').textContent=c?'Create your account with Gmail and a password. Verify your email before opening your vault.':'Log in with your Gmail and password to open your vault. 5 wrong passwords = locked for 15 min.'}
 function mode(){tw('> VAULT LOCKED // AES-256');upd()}
 function show(open){$('auth').hidden=open;$('open').hidden=!open;if(open){$('note').textContent='Welcome, '+CU+'. Search an app to pick its logo.';render();idle()}else{mode();$('mp').value=$('mp2').value=''}}
 function idle(){clearTimeout(timer);timer=setTimeout(doLock,120000)}
@@ -770,6 +840,31 @@ window.zkRenderAppIcon = function(name, existingIconHtml){
     }
   });
 })();
+</script>
+
+
+<script>
+/* Accessible lamp-cord reveal; authentication handlers remain unchanged. */
+(()=>{const auth=document.getElementById('auth'),cord=document.getElementById('lampCord'),controls=document.getElementById('authControls');if(!auth||!cord||!controls)return;
+const reveal=()=>{auth.classList.add('revealed');cord.setAttribute('aria-expanded','true');controls.setAttribute('aria-hidden','false');};
+cord.addEventListener('click',reveal);
+cord.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal();}});
+})();
+</script>
+
+<script>
+/* Continue button dodges until the details are filled in */
+(()=>{const $=i=>document.getElementById(i),d=$('dock'),b=$('go');let side=1;
+const ok=()=>{const p=$('mp').value;return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('un').value.trim())&&($('mp2').hidden?p.length>0:p.length>=8&&p===$('mp2').value)};
+const sync=()=>{const r=ok();d.classList.toggle('ready',r);const c=!$('mp2').hidden;$('suq').textContent=c?'Already have an account?':'Don’t have an account?';$('sua').textContent=c?'Log in':'Sign up free';document.querySelector('.f.em').classList.toggle('v',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('un').value.trim()));if(r)b.style.transform=''};
+const dodge=e=>{sync();if(ok())return;e.preventDefault();side=-side;b.style.transform='translateX('+side*(d.clientWidth-b.offsetWidth-16)/2+'px)'};
+b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')dodge(e)});
+b.addEventListener('pointerdown',dodge);
+d.addEventListener('click',e=>{if(e.detail&&!ok()){e.preventDefault();e.stopPropagation()}},true);
+$('authControls').addEventListener('input',sync);
+$('authControls').addEventListener('click',()=>setTimeout(sync));
+$('sua').onclick=()=>$($('mp2').hidden?'tabC':'tabL').click();
+setInterval(sync,600)})();
 </script>
 
 </body>
